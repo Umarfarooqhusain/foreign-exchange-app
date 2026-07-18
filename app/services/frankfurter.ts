@@ -53,3 +53,14 @@ export async function getMarketRates() {
 
   return response.json();
 }
+export async function getSupportedCurrencies(base: string) {
+  const response = await fetch(`${BASE_URL}/latest?base=${base}`);
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch supported currencies");
+  }
+
+  const data = await response.json();
+
+  return Object.keys(data.rates);
+}
