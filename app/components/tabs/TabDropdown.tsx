@@ -4,10 +4,11 @@ import { useState } from "react";
 import Image from "next/image";
 import downIcon from "../../../public/images/icon-chevron-down.svg";
 import { tabs } from "@/app/constants/tabs";
+import { TabType } from "@/app/constants/tabs";
 
 type Props = {
-  activeTab: string;
-  setActiveTab: (tab: string) => void;
+  activeTab: TabType;
+  setActiveTab: (tab: TabType) => void;
 };
 
 export default function TabDropdown({ activeTab, setActiveTab }: Props) {
